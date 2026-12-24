@@ -225,7 +225,7 @@ export class News {
     const funds = new Set(this.store.holdings().filter((h) => h.kind === 'fund').map((h) => h.symbol));
     return [...names].filter(([s]) => !funds.has(s)).map(([symbol, name]) => {
       const list = recent.filter((n) => n.symbols.includes(symbol)), up = list.filter((n) => n.tone === 'Positive').length, down = list.filter((n) => n.tone === 'Negative').length;
-      return { symbol, count: list.length, up, down, mid: list.length ? list.length - up - down : 1, label: `${name}: ${list.length} stories, ${up} positive, ${down} negative` };
+      return { symbol, count: list.length, up, down, mid: list.length ? list.length - up - down : 1, label: `${name}: ${list.length} ${list.length === 1 ? 'story' : 'stories'}, ${up} positive, ${down} negative` };
     }).sort((a, b) => b.count - a.count || a.symbol.localeCompare(b.symbol));
   });
 

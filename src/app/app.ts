@@ -1,5 +1,6 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { SwUpdate } from '@angular/service-worker';
 import { Store } from './core/store';
 
 @Component({
@@ -32,6 +33,7 @@ import { Store } from './core/store';
       <p class="demo"><span class="wrap">This is a sample portfolio. Try anything, nothing is saved. <a routerLink="/join">Join with an invite</a></span></p>
     }
     @if (store.problem()) { <p class="demo" role="alert"><span class="wrap">{{ store.problem() }}</span></p> }
+    @if (newer()) { <p class="demo" role="status"><span class="wrap">A new version of the site is ready. <button type="button" (click)="reload()">Load it</button></span></p> }
     <main id="main" tabindex="-1"><router-outlet /></main>
     <footer>
       <div class="wrap">
@@ -56,7 +58,8 @@ import { Store } from './core/store';
     .quiet { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-deep); font-weight: 600; font-size: 16px; }
     .demo { background: #f4cd6e; color: #2b2205; font-size: 15px; font-weight: 500; padding-block: 9px; }
     .demo span { display: block; }
-    .demo a { color: inherit; font-weight: 700; }
+    .demo a, .demo button { color: inherit; font-weight: 700; }
+    .demo button { border: 0; padding: 0 4px; background: none; text-decoration: underline; text-underline-offset: 3px; }
     main { flex: 1; min-height: 100dvh; }
     main:focus { outline: none; }
     footer { background: var(--well); padding-block: 28px; margin-top: auto; font-size: 15px; color: var(--soft); }
@@ -82,8 +85,22 @@ export class App {
     { path: '/dates', name: 'Dates', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
     { path: '/holdings', name: 'Holdings', icon: 'M12 3v9h9A9 9 0 1 1 12 3zM16 3.9A9 9 0 0 1 20.1 8H16z' },
   ];
+  protected readonly newer = signal(false);
+  protected reload = () => location.reload();
+
   constructor() {
     void this.store.start();
+    // The browser keeps the site for offline use, so a new version first arrives in the background.
+    // Out of sight it loads at once. In sight the reader decides
+    const update = inject(SwUpdate);
+    update.versionUpdates.subscribe((e) => {
+      if (e.type !== 'VERSION_READY') return;
+      if (document.hidden) location.reload(); else this.newer.set(true);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (this.newer()) location.reload(); }
+      else if (update.isEnabled) void update.checkForUpdate().catch(() => false);
+    });
     // A new page starts at its heading for people who use a screen reader or the keyboard
     let first = true;
     inject(Router).events.subscribe((e) => {
