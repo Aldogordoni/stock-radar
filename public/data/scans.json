@@ -1,0 +1,113 @@
+[
+ {
+  "at": "2026-12-23T15:01:00Z",
+  "headline": "Chip curbs knock Nvidia while rare earth stocks jump",
+  "news": [
+   {
+    "symbol": "NVDA",
+    "title": "SpaceX reported to be lining up $250bn of Nvidia chips for 2027",
+    "source": "24/7 Wall St.",
+    "url": "https://247wallst.com/investing/2026/12/23/for-our-shareholders-its-gonna-turn-out-fantastic-says-jensen-huang-nvda-has-jumped-13-in-a-week-but-is-still-down-27-this-year/",
+    "when": "2026-12-23T14:17:00Z",
+    "mood": "Positive"
+   },
+   {
+    "symbol": "TSLA",
+    "title": "German regulator clears Tesla to buy parts of EMAG",
+    "source": "SquawkNews",
+    "url": "https://squawknews.com/brief/livecast/2026-12-23",
+    "when": "2026-12-23",
+    "mood": "Positive"
+   },
+   {
+    "symbol": "NVDA",
+    "title": "S&P cuts Nvidia's credit rating to AA- with a negative outlook",
+    "source": "Eurasia Business News",
+    "url": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+    "when": "2026-12-22",
+    "mood": "Negative"
+   },
+   {
+    "symbol": "MSFT",
+    "title": "Microsoft holds flat while chip stocks sell off",
+    "source": "TechFlow",
+    "url": "https://www.techflowpost.com/en-US/article/36338/us-stocks-dec-23-nasdaq-falls-1-08-nvidia-downgraded-sox-drops-4-57",
+    "when": "2026-12-22",
+    "mood": "Neutral"
+   },
+   {
+    "symbol": "AAPL",
+    "title": "Apple, up about 26%, leads the big seven tech stocks this year",
+    "source": "Motley Fool",
+    "url": "https://www.fool.com/investing/2026/12/22/apple-is-on-track-to-be-the-best-magnificent-seven-stock-of-2026-history-says-what-the-year-s-leader-usually-does-next/",
+    "when": "2026-12-22",
+    "mood": "Positive"
+   },
+   {
+    "symbol": "RR.L",
+    "title": "Rolls-Royce gains 3.6% in a day, well ahead of the FTSE 100",
+    "source": "Demokratis",
+    "url": "https://demokratis.co.id/en/rolls-royce-lloyds-share-returns",
+    "when": "2026-12-21",
+    "mood": "Positive"
+   }
+  ],
+  "radar": [
+   {
+    "symbol": "MP",
+    "name": "MP Materials",
+    "title": "Up on reports that China may ban rare earth exports",
+    "theme": "Rare earths",
+    "kind": "Rumour",
+    "url": "https://pro.thestreet.com/markets/stocks/premarket",
+    "mood": "Positive"
+   },
+   {
+    "symbol": "ALTI",
+    "name": "AlTi Global",
+    "title": "Former chief said to be in advanced talks to buy the firm",
+    "theme": "Takeovers",
+    "kind": "Rumour",
+    "url": "https://au.investing.com/news/stock-market-news/alti-global-shares-jump-on-buyout-talks-report-4847659",
+    "mood": "Positive"
+   },
+   {
+    "symbol": "UUUU",
+    "name": "Energy Fuels",
+    "title": "Uranium and rare earth miner up over 16% in five sessions",
+    "theme": "Rare earths",
+    "kind": "Theme",
+    "url": "https://www.fool.ca/2026/12/23/tsx-today-what-to-watch-for-in-stocks-on-wednesday-december-23/?_fcb=1798036037",
+    "mood": "Positive"
+   },
+   {
+    "symbol": "VSURE",
+    "name": "Verisure",
+    "title": "Confirms a non-binding takeover proposal from CVC",
+    "theme": "Takeovers",
+    "kind": "News",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/verisure-shares-jump-3-cvc-093933748.html",
+    "mood": "Positive"
+   },
+   {
+    "symbol": "OKLO",
+    "name": "Oklo",
+    "title": "Nuclear names rebound as fears over AI funding ease",
+    "theme": "Nuclear power",
+    "kind": "Theme",
+    "url": "https://www.proactiveinvestors.com/companies/news/1103896/nuclear-stocks-rally-as-ai-funding-fears-ease-wedbush-says-1103896.html",
+    "mood": "Positive"
+   },
+   {
+    "symbol": "MU",
+    "name": "Micron",
+    "title": "Sales up 366%, yet shares fell on its revenue forecast",
+    "theme": "AI memory",
+    "kind": "News",
+    "url": "https://cnttrading.substack.com/p/daily-market-2026-12-18",
+    "mood": "Negative"
+   }
+  ],
+  "id": "20261223150100"
+ }
+]

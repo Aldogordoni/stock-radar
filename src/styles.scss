@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #0c1a1a);
+  --well: light-dark(#eaf3f1, #142827);
+  --ink: light-dark(#0f2221, #e9f2f0);
+  --soft: light-dark(#4b5f5c, #a2b8b4);
+  --line: light-dark(#d3e0dd, #27413f);
+  --sea: light-dark(#0b6f79, #6cc7cf);
+  --deep: light-dark(#08393e, #072c30);
+  --on-deep: #eef7f5;
+  --on-deep-soft: #a9cbc9;
+  --pin: #f4cd6e;
+  --rise: light-dark(#1b7431, #5fcb7e);
+  --fall: light-dark(#b92c1b, #ff917d);
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.5 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1 { font-size: clamp(30px, 5.2vw, 50px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 1.35; font-weight: 600; }
+a { color: var(--sea); text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+.num { font-variant-numeric: lining-nums; }
+.soft { color: var(--soft); }
+.small { font-size: 15px; }
+.rise { color: var(--rise); }
+.fall { color: var(--fall); }
+.lede { max-width: 62ch; color: var(--soft); margin-top: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: transparent; color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:hover { border-color: var(--sea); background: var(--well); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn.main { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.main:hover { background: var(--sea); border-color: var(--sea); }
+.btn.plain { border-color: transparent; padding-inline: 10px; }
+
+.field { display: grid; gap: 6px; }
+.field > span, .field > label { font-weight: 600; font-size: 15px; }
+.field small { color: var(--soft); font-size: 14px; }
+.field input, .field select, .field textarea, .box {
+  width: 100%; min-height: 48px; padding: 10px 14px; font-size: 17px;
+  background: var(--paper); color: var(--ink); border: 1.5px solid light-dark(#8ba19d, #55736f); border-radius: 10px;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.error { color: var(--fall); font-weight: 600; font-size: 15px; }
+
+.sym {
+  display: inline-block; min-width: 62px; padding: 3px 9px; border-radius: 7px; text-align: center;
+  background: #0b6f79; color: #fff; font-size: 14px; line-height: 20px; font-weight: 700; text-decoration: none;
+}
+.sym.other { background: #990f3d; }
+.mood { font-weight: 600; font-size: 15px; }
+.mood.Positive { color: var(--rise); }
+.mood.Negative { color: var(--fall); }
+.mood.Neutral { color: var(--soft); }
+
+.section { padding-block: clamp(32px, 5vw, 60px); }
+.section + .section { padding-top: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.14s; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}

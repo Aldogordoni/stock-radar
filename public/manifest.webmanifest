@@ -1,0 +1,28 @@
+{
+ "name": "Stock Radar",
+ "short_name": "Stock Radar",
+ "description": "What is ahead for your shares",
+ "start_url": "./outlook",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#08393e",
+ "theme_color": "#08393e",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
