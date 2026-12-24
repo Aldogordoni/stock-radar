@@ -2,6 +2,8 @@
 
 How far a portfolio usually swings, the dates that could move it, and the news behind it. Information, not financial advice.
 
+**Live site:** https://aldogordoni.github.io/stock-radar/
+
 - **App:** Angular 22, standalone components, signals, lazy routes, installable
 - **Backend:** Supabase. Row security keeps each portfolio private, and accounts need an invite from the admin
 - **Market data:** Finnhub for US shares, optionally Alpha Vantage for London funds, European Central Bank rates through Frankfurter
