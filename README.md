@@ -1,6 +1,6 @@
 # Stock Radar
 
-How far a portfolio usually swings, the dates that could move it, and the news behind it. Information, not financial advice.
+A live news feed for the shares you own, with the dates that could move them and how far they usually swing. Information, not financial advice.
 
 **Live site:** https://aldogordoni.github.io/stock-radar/
 
@@ -20,22 +20,24 @@ Without an account, open `/demo` for a sample portfolio.
 
 ## Backend
 
-`supabase/migrations` holds the schema and `supabase/functions` the two server functions:
+`supabase/migrations` holds the schema and `supabase/functions` the three server functions:
 
-- `market` fetches and caches prices, swings, ratings, results dates and news
+- `news` collects the feed. The database calls it every 15 minutes, and `news/rules.ts` sorts the stories
+- `market` fetches and caches prices, swings, ratings and results dates
 - `accounts` handles invites and joining
 
 Their settings are secrets in Supabase, never in this repository:
 
 | Secret | Needed | For |
 | --- | --- | --- |
-| `FINNHUB_KEY` | Yes | US prices, swings, ratings, results dates, news |
+| `FINNHUB_KEY` | No | US prices, swings, ratings, results dates, more news |
 | `ALPHAVANTAGE_KEY` | No | Daily prices of London funds |
 
 The project address and publishable key in `src/app/core/api.ts` are public by design. Row security decides who can read what.
 
 ## Where things are
 
+- `core/feed.ts`, `core/talked.ts` and `pages/news.ts`: the feed
 - `core/outlook.ts`: the range maths, with its assumptions
 - `core/trading212.ts`: import of a Trading 212 history file
 - `public/data/events.json`: general dates for 2027, each with its source

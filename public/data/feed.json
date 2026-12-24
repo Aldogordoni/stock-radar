@@ -1,0 +1,321 @@
+[
+ {
+  "id": "sample-7903de135b",
+  "title": "ASML said to object to the US chip export bill",
+  "url": "https://seekingalpha.com/news/4686379",
+  "source": "Seeking Alpha",
+  "published_at": "2026-12-23T18:10:21Z",
+  "symbols": [
+   "ASML"
+  ],
+  "names": {},
+  "topics": [
+   "AI and chips"
+  ],
+  "kind": "Rumour",
+  "tone": "Negative",
+  "general": false,
+  "added_at": "2026-12-23T18:10:21Z"
+ },
+ {
+  "id": "sample-ad585637f6",
+  "title": "Makers of chip equipment have the most to lose from new China limits",
+  "url": "https://seekingalpha.com/news/4686267",
+  "source": "Seeking Alpha",
+  "published_at": "2026-12-23T18:06:55Z",
+  "symbols": [
+   "ASML",
+   "NVDA",
+   "AMAT",
+   "LRCX",
+   "KLAC"
+  ],
+  "names": {
+   "AMAT": "Applied Materials",
+   "LRCX": "Lam Research",
+   "KLAC": "KLA"
+  },
+  "topics": [
+   "AI and chips"
+  ],
+  "kind": "News",
+  "tone": "Negative",
+  "general": false,
+  "added_at": "2026-12-23T18:06:55Z"
+ },
+ {
+  "id": "sample-8c81365840",
+  "title": "MP Materials: up on reports that China may ban rare earth exports",
+  "url": "https://pro.thestreet.com/markets/stocks/premarket",
+  "source": "TheStreet",
+  "published_at": "2026-12-23T15:01:00Z",
+  "symbols": [
+   "MP"
+  ],
+  "names": {
+   "MP": "MP Materials"
+  },
+  "topics": [],
+  "kind": "Rumour",
+  "tone": "Positive",
+  "general": true,
+  "added_at": "2026-12-23T15:01:00Z"
+ },
+ {
+  "id": "sample-97843a53c1",
+  "title": "AlTi Global: former chief said to be in advanced talks to buy the firm",
+  "url": "https://au.investing.com/news/stock-market-news/alti-global-shares-jump-on-buyout-talks-report-4847659",
+  "source": "Investing.com",
+  "published_at": "2026-12-23T15:01:00Z",
+  "symbols": [
+   "ALTI"
+  ],
+  "names": {
+   "ALTI": "AlTi Global"
+  },
+  "topics": [],
+  "kind": "Rumour",
+  "tone": "Positive",
+  "general": true,
+  "added_at": "2026-12-23T15:01:00Z"
+ },
+ {
+  "id": "sample-cea832a93d",
+  "title": "Energy Fuels: uranium and rare earth miner up over 16% in five sessions",
+  "url": "https://www.fool.ca/2026/12/23/tsx-today-what-to-watch-for-in-stocks-on-wednesday-december-23/?_fcb=1798036037",
+  "source": "Motley Fool Canada",
+  "published_at": "2026-12-23T15:01:00Z",
+  "symbols": [
+   "UUUU"
+  ],
+  "names": {
+   "UUUU": "Energy Fuels"
+  },
+  "topics": [],
+  "kind": "News",
+  "tone": "Positive",
+  "general": true,
+  "added_at": "2026-12-23T15:01:00Z"
+ },
+ {
+  "id": "sample-cadf449d08",
+  "title": "Verisure: confirms a non-binding takeover proposal from CVC",
+  "url": "https://finance.yahoo.com/markets/stocks/articles/verisure-shares-jump-3-cvc-093933748.html",
+  "source": "Yahoo Finance",
+  "published_at": "2026-12-23T15:01:00Z",
+  "symbols": [
+   "VSURE"
+  ],
+  "names": {
+   "VSURE": "Verisure"
+  },
+  "topics": [],
+  "kind": "News",
+  "tone": "Positive",
+  "general": true,
+  "added_at": "2026-12-23T15:01:00Z"
+ },
+ {
+  "id": "sample-f06403d3d1",
+  "title": "Oklo: nuclear names rebound as fears over AI funding ease",
+  "url": "https://www.proactiveinvestors.com/companies/news/1103896/nuclear-stocks-rally-as-ai-funding-fears-ease-wedbush-says-1103896.html",
+  "source": "Proactive",
+  "published_at": "2026-12-23T15:01:00Z",
+  "symbols": [
+   "OKLO"
+  ],
+  "names": {
+   "OKLO": "Oklo"
+  },
+  "topics": [],
+  "kind": "News",
+  "tone": "Positive",
+  "general": true,
+  "added_at": "2026-12-23T15:01:00Z"
+ },
+ {
+  "id": "sample-08e48672a0",
+  "title": "Micron: sales up 366%, yet shares fell on its revenue forecast",
+  "url": "https://cnttrading.substack.com/p/daily-market-2026-12-18",
+  "source": "CNT Trading",
+  "published_at": "2026-12-23T15:01:00Z",
+  "symbols": [
+   "MU"
+  ],
+  "names": {
+   "MU": "Micron"
+  },
+  "topics": [],
+  "kind": "News",
+  "tone": "Negative",
+  "general": true,
+  "added_at": "2026-12-23T15:01:00Z"
+ },
+ {
+  "id": "sample-f1d7409617",
+  "title": "SpaceX reported to be lining up $250bn of Nvidia chips for 2027",
+  "url": "https://247wallst.com/investing/2026/12/23/for-our-shareholders-its-gonna-turn-out-fantastic-says-jensen-huang-nvda-has-jumped-13-in-a-week-but-is-still-down-27-this-year/",
+  "source": "24/7 Wall St.",
+  "published_at": "2026-12-23T14:17:00Z",
+  "symbols": [
+   "NVDA"
+  ],
+  "names": {},
+  "topics": [
+   "AI and chips"
+  ],
+  "kind": "News",
+  "tone": "Positive",
+  "general": false,
+  "added_at": "2026-12-23T14:17:00Z"
+ },
+ {
+  "id": "sample-bdfe0c62d4",
+  "title": "Netflix reportedly earns more and more from toys and clothes",
+  "url": "https://seekingalpha.com/news/4686068",
+  "source": "Seeking Alpha",
+  "published_at": "2026-12-23T13:25:46Z",
+  "symbols": [
+   "NFLX",
+   "DIS"
+  ],
+  "names": {
+   "DIS": "Walt Disney"
+  },
+  "topics": [],
+  "kind": "Rumour",
+  "tone": "Positive",
+  "general": false,
+  "added_at": "2026-12-23T13:25:46Z"
+ },
+ {
+  "id": "sample-c0865292b1",
+  "title": "Apple keeps its buy rating at one broker, thanks to new Siri features",
+  "url": "https://seekingalpha.com/news/4686060",
+  "source": "Seeking Alpha",
+  "published_at": "2026-12-23T12:34:04Z",
+  "symbols": [
+   "AAPL",
+   "MU"
+  ],
+  "names": {
+   "MU": "Micron"
+  },
+  "topics": [
+   "AI and chips"
+  ],
+  "kind": "News",
+  "tone": "Positive",
+  "general": false,
+  "added_at": "2026-12-23T12:34:04Z"
+ },
+ {
+  "id": "sample-db8495896e",
+  "title": "US shares close up as buyers return to AI companies",
+  "url": "https://www.nasdaq.com/articles/stocks-settle-higher-ai-optimism-boosts-market-sentiment",
+  "source": "Barchart",
+  "published_at": "2026-12-22T19:18:33Z",
+  "symbols": [],
+  "names": {},
+  "topics": [
+   "AI and chips"
+  ],
+  "kind": "News",
+  "tone": "Positive",
+  "general": true,
+  "added_at": "2026-12-22T19:18:33Z"
+ },
+ {
+  "id": "sample-1fbc231b0e",
+  "title": "Netflix’s World Cup rights draw questions in Congress",
+  "url": "https://seekingalpha.com/news/4685886",
+  "source": "Seeking Alpha",
+  "published_at": "2026-12-22T18:56:12Z",
+  "symbols": [
+   "NFLX"
+  ],
+  "names": {},
+  "topics": [],
+  "kind": "News",
+  "tone": "Negative",
+  "general": false,
+  "added_at": "2026-12-22T18:56:12Z"
+ },
+ {
+  "id": "sample-a28074b421",
+  "title": "S&P cuts Nvidia's credit rating to AA- with a negative outlook",
+  "url": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/",
+  "source": "Eurasia Business News",
+  "published_at": "2026-12-22T12:00:00Z",
+  "symbols": [
+   "NVDA"
+  ],
+  "names": {},
+  "topics": [
+   "AI and chips"
+  ],
+  "kind": "News",
+  "tone": "Negative",
+  "general": false,
+  "added_at": "2026-12-22T12:00:00Z"
+ },
+ {
+  "id": "sample-aafcaa3260",
+  "title": "Microsoft holds flat while chip stocks sell off",
+  "url": "https://www.techflowpost.com/en-US/article/36338/us-stocks-dec-23-nasdaq-falls-1-08-nvidia-downgraded-sox-drops-4-57",
+  "source": "TechFlow",
+  "published_at": "2026-12-22T12:00:00Z",
+  "symbols": [
+   "MSFT"
+  ],
+  "names": {},
+  "topics": [
+   "AI and chips"
+  ],
+  "kind": "News",
+  "tone": "Neutral",
+  "general": false,
+  "added_at": "2026-12-22T12:00:00Z"
+ },
+ {
+  "id": "sample-a864b019f8",
+  "title": "Apple, up about 26%, leads the big seven tech stocks this year",
+  "url": "https://www.fool.com/investing/2026/12/22/apple-is-on-track-to-be-the-best-magnificent-seven-stock-of-2026-history-says-what-the-year-s-leader-usually-does-next/",
+  "source": "Motley Fool",
+  "published_at": "2026-12-22T12:00:00Z",
+  "symbols": [
+   "AAPL"
+  ],
+  "names": {},
+  "topics": [],
+  "kind": "News",
+  "tone": "Positive",
+  "general": false,
+  "added_at": "2026-12-22T12:00:00Z"
+ },
+ {
+  "id": "sample-0b7a5f207e",
+  "title": "ASML: more export limits could make chips even harder to get",
+  "url": "https://seekingalpha.com/news/4685603",
+  "source": "Seeking Alpha",
+  "published_at": "2026-12-22T09:16:55Z",
+  "symbols": [
+   "ASML",
+   "AMAT",
+   "LRCX",
+   "KLAC"
+  ],
+  "names": {
+   "AMAT": "Applied Materials",
+   "LRCX": "Lam Research",
+   "KLAC": "KLA"
+  },
+  "topics": [
+   "AI and chips"
+  ],
+  "kind": "News",
+  "tone": "Negative",
+  "general": false,
+  "added_at": "2026-12-22T09:16:55Z"
+ }
+]

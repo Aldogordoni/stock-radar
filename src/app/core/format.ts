@@ -28,6 +28,8 @@ const long = new Intl.DateTimeFormat(LOCALE, { weekday: 'short', day: 'numeric',
 const month = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric' });
 const stamp = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const dayText = (iso: string) => long.format(dayOf(iso));
+const longest = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
+export const longDay = (iso: string) => longest.format(dayOf(iso));
 export const quarterText = (iso: string) => dayOf(iso).toLocaleDateString(LOCALE, { month: 'short', year: 'numeric' });
 export const monthText = (iso: string) => month.format(dayOf(iso));
 export const stampText = (t: number | string) => stamp.format(new Date(t));

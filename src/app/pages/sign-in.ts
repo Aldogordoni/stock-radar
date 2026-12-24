@@ -38,7 +38,7 @@ export class SignIn {
     void submit(this.f, async () => {
       this.busy.set(true);
       this.error.set('');
-      try { await this.store.signIn(this.model().email, this.model().password); await this.router.navigateByUrl('/outlook'); }
+      try { await this.store.signIn(this.model().email, this.model().password); await this.router.navigateByUrl('/news'); }
       catch (x) { this.error.set((x as Error).message); }
       this.busy.set(false);
     });

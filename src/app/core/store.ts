@@ -1,6 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Api, HoldingInput } from './api';
 import { DEMO_HOLDINGS } from './demo';
+import { Feed } from './feed';
 import { daysUntil } from './format';
 import { Alert, Holding, LiveRow, MarketEvent, Member, Overview, Position, Scan, Watch } from './models';
 import { estimateOf, INSIDE, portfolioVol } from './outlook';
@@ -12,6 +13,7 @@ const SAME_RESULT = 45;
 @Service()
 export class Store {
   private readonly api = inject(Api);
+  private readonly feed = inject(Feed);
   private started?: Promise<void>;
 
   readonly mode = signal<Mode>('visitor');
@@ -115,7 +117,7 @@ export class Store {
   }
   async demo(): Promise<void> {
     if (this.mode() === 'demo') return;
-    const [events, scans] = await Promise.all([this.file<MarketEvent>('events.json'), this.file<Scan>('scans.json')]);
+    const [events, scans] = await Promise.all([this.file<MarketEvent>('events.json'), this.file<Scan>('scans.json'), this.feed.sample()]);
     this.dates.set(events);
     this.scans.set(scans);
     this.holdings.set(DEMO_HOLDINGS);
@@ -126,6 +128,7 @@ export class Store {
   async load(): Promise<void> {
     this.loading.set(true);
     this.problem.set('');
+    void this.feed.open();
     try {
       const [general, own, scans, sample, holdings, watchlist, alerts] = await Promise.all([
         this.file<MarketEvent>('events.json'), this.api.events(), this.api.scans(), this.file<Scan>('scans.json'), this.api.holdings(), this.api.watchlist(), this.api.alerts(),
@@ -150,6 +153,7 @@ export class Store {
     if (this.mode() !== 'member') { local(); return; }
     await remote();
     await this.load();
+    void this.feed.collect();
   }
   save(list: HoldingInput[]): Promise<void> {
     return this.change(
@@ -171,6 +175,7 @@ export class Store {
   async watch(w: Watch): Promise<void> {
     if (this.mode() === 'member') await this.api.watch(w);
     this.watchlist.update((l) => (l.some((x) => x.symbol === w.symbol) ? l : [...l, w]));
+    if (this.mode() === 'member') void this.feed.collect();
   }
   async unwatch(symbol: string): Promise<void> {
     if (this.mode() === 'member') await this.api.unwatch(symbol);
@@ -200,6 +205,7 @@ export class Store {
   async signOut(): Promise<void> {
     if (this.mode() === 'member') await this.api.signOut();
     for (const s of [this.holdings, this.watchlist, this.alerts, this.scans]) (s as { set(v: never[]): void }).set([]);
+    this.feed.close();
     this.market.set(null);
     this.member.set(null);
     this.mode.set('visitor');

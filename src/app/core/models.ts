@@ -36,6 +36,30 @@ export interface Story {
   when: string;
   mood?: string;
 }
+export type NewsKind = 'News' | 'Results' | 'Rumour' | 'Opinion' | 'Official';
+export type Tone = 'Positive' | 'Neutral' | 'Negative';
+/** One story of the live feed */
+export interface NewsItem {
+  id: string;
+  title: string;
+  url: string;
+  source: string;
+  published_at: string;
+  symbols: string[];
+  names: Record<string, string>;
+  topics: string[];
+  kind: NewsKind;
+  tone: Tone;
+  general: boolean;
+  added_at: string;
+}
+export interface SavedStory {
+  news_id: string;
+  title: string;
+  url: string;
+  source: string;
+  published_at: string;
+}
 export interface RadarPick {
   symbol: string;
   name: string;
@@ -101,7 +125,6 @@ export interface Detail {
   live: boolean;
   ratings: Rating[];
   history: { period: string; actual: number | null; estimate: number | null }[];
-  news: { title: string; source: string; url: string; at: number }[];
 }
 
 /** A holding with everything worked out */

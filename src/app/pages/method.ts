@@ -5,9 +5,16 @@ import { Component } from '@angular/core';
   template: `
     <article class="section wrap">
       <h1>How it works</h1>
-      <p class="lede">Nobody can tell you where a share price will be. What can be measured is how much it usually moves. Stock Radar shows that, and the dates when bigger moves are more likely.</p>
+      <p class="lede">Stock Radar collects the news on the shares you follow, sorts it, and shows it next to the dates and the usual swings of your portfolio.</p>
+      <h2>The news feed</h2>
+      <p>Every 15 minutes the site reads the public feeds of Nasdaq (which carries RTTNews, Barchart, Zacks, The Motley Fool and others), Seeking Alpha, the Federal Reserve and the Bank of England. It keeps the headline, the source and the link, and opens the story on the publisher’s own site.</p>
+      <p>A rumour is a headline with words such as “reportedly”, “in talks” or “sources”. An opinion piece comes from a commentary site or asks whether to buy. Those stay hidden until you ask for them.</p>
+      <h2>The tone</h2>
+      <p>Positive, neutral or negative comes from the wording of the headline alone, by fixed rules. It says how the news sounds, not where the price will go, and it can be wrong. Where the wording is unclear, the story stays unmarked.</p>
+      <h2>Being talked about</h2>
+      <p>The radar counts shares you don’t follow that come up in at least two stories in three days. Being mentioned often is not a reason to buy.</p>
       <h2>The bands</h2>
-      <p>Each holding has a yearly swing: how much its price has varied over recent months. The band grows with the square root of time, so four months are twice as wide as one, not four times. The brighter band covers about 2 outcomes in 3, and the darker one about 19 in 20. Real markets have more extreme days than this maths expects, so once in a while a price ends far outside both.</p>
+      <p>Nobody can tell you where a share price will be. What can be measured is how much it usually moves. Each holding has a yearly swing: how much its price has varied over recent months. The band grows with the square root of time, so four months are twice as wide as one, not four times. The brighter band covers about 2 outcomes in 3, and the darker one about 19 in 20. Real markets have more extreme days than this maths expects, so once in a while a price ends far outside both.</p>
       <p>The bands are drawn around today’s value on purpose. They make no guess on direction.</p>
       <h2>The whole portfolio</h2>
       <p>Holdings don’t all fall on the same day, so a portfolio swings less than its parts. The site assumes two funds move almost together (0.88 out of 1), a fund and a company 0.6, and two companies 0.45. These are round figures, not measured for your exact mix.</p>

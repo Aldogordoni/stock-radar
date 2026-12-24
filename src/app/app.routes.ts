@@ -17,15 +17,21 @@ const demo: CanActivateFn = async () => {
   const store = inject(Store), router = inject(Router);
   await store.start();
   if (store.mode() !== 'member') await store.demo();
-  return router.parseUrl('/outlook');
+  return router.parseUrl('/news');
+};
+/** Members go straight to their feed */
+const front: CanActivateFn = async () => {
+  const store = inject(Store), router = inject(Router);
+  await store.start();
+  return store.mode() !== 'member' || router.parseUrl('/news');
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', title: 'Stock Radar: see what is ahead for your shares', loadComponent: () => import('./pages/home').then((m) => m.Home) },
+  { path: '', pathMatch: 'full', title: 'Stock Radar: every story on your shares in one feed', canActivate: [front], loadComponent: () => import('./pages/home').then((m) => m.Home) },
   { path: 'demo', canActivate: [demo], children: [] },
   { path: 'outlook', title: 'Outlook | Stock Radar', canActivate: [withPortfolio], loadComponent: () => import('./pages/outlook').then((m) => m.Outlook) },
   { path: 'dates', title: 'Dates | Stock Radar', canActivate: [withPortfolio], loadComponent: () => import('./pages/dates').then((m) => m.Dates) },
-  { path: 'news', title: 'News and radar | Stock Radar', canActivate: [withPortfolio], loadComponent: () => import('./pages/news').then((m) => m.News) },
+  { path: 'news', title: 'News | Stock Radar', canActivate: [withPortfolio], loadComponent: () => import('./pages/news').then((m) => m.News) },
   { path: 'holdings', title: 'Holdings | Stock Radar', canActivate: [withPortfolio], loadComponent: () => import('./pages/holdings').then((m) => m.Holdings) },
   { path: 'stock/:symbol', title: 'Stock | Stock Radar', canActivate: [withPortfolio], loadComponent: () => import('./pages/stock').then((m) => m.Stock) },
   { path: 'account', title: 'Account | Stock Radar', canActivate: [members], loadComponent: () => import('./pages/account').then((m) => m.Account) },

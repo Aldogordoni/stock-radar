@@ -1,8 +1,8 @@
 {
  "name": "Stock Radar",
  "short_name": "Stock Radar",
- "description": "What is ahead for your shares",
- "start_url": "./outlook",
+ "description": "Every story on your shares in one feed",
+ "start_url": "./news",
  "scope": "./",
  "display": "standalone",
  "background_color": "#08393e",

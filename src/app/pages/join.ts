@@ -47,7 +47,7 @@ export class Join {
       this.busy.set(true);
       this.error.set('');
       const v = this.model();
-      try { await this.api.join(v.email, v.code, v.password); await this.store.signIn(v.email, v.password); await this.router.navigateByUrl('/outlook'); }
+      try { await this.api.join(v.email, v.code, v.password); await this.store.signIn(v.email, v.password); await this.router.navigateByUrl('/news'); }
       catch (x) { this.error.set((x as Error).message); }
       this.busy.set(false);
     });

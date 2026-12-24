@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { Alert, Detail, Holding, MarketEvent, Member, Overview, Scan, Watch } from './models';
+import { Alert, Detail, Holding, MarketEvent, Member, NewsItem, Overview, SavedStory, Scan, Watch } from './models';
 
 /** Both values are public by design: row security decides who reads what */
 const URL_BASE = 'https://ysawyyyhfgtuvqkpyhpl.supabase.co';
@@ -78,6 +78,24 @@ export class Api {
   }
   async scans(): Promise<Scan[]> {
     return ((await this.ok((await this.db()).from('scans').select('*').order('at', { ascending: false }).limit(10))) ?? []) as Scan[];
+  }
+  async news(since?: string): Promise<NewsItem[]> {
+    let q = (await this.db()).from('news').select('id,title,url,source,published_at,symbols,names,topics,kind,tone,general,added_at');
+    if (since) q = q.gt('added_at', since);
+    return ((await this.ok(q.order('published_at', { ascending: false }).limit(600))) ?? []) as NewsItem[];
+  }
+  /** Reads the news sources now, for this person's shares */
+  collectNews(): Promise<{ added: number }> {
+    return this.call('news', {});
+  }
+  async saved(): Promise<SavedStory[]> {
+    return ((await this.ok((await this.db()).from('saved_news').select('news_id,title,url,source,published_at').order('saved_at', { ascending: false }).limit(300))) ?? []) as SavedStory[];
+  }
+  async saveStory(s: SavedStory): Promise<void> {
+    await this.ok((await this.db()).from('saved_news').upsert(s, { onConflict: 'user_id,news_id', ignoreDuplicates: true }));
+  }
+  async dropStory(id: string): Promise<void> {
+    await this.ok((await this.db()).from('saved_news').delete().eq('news_id', id));
   }
   async setIsaPaid(user: string, amount: number): Promise<void> {
     await this.ok((await this.db()).from('members').update({ isa_paid: amount }).eq('user_id', user));

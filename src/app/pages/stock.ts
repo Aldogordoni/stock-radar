@@ -1,15 +1,17 @@
 import { Component, computed, inject, input, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from '../core/api';
-import { ago, gbp, gbpChange, pct, pctChange, qty, quarterText, safeUrl, stampText } from '../core/format';
+import { gbp, gbpChange, pct, pctChange, qty, quarterText, stampText } from '../core/format';
+import { Feed } from '../core/feed';
 import { INSIDE, rangeOf, riseToBreakEven, usualMove } from '../core/outlook';
 import { Store } from '../core/store';
 import { DateList } from '../ui/date-list';
 import { FanChart } from '../ui/fan-chart';
+import { StoryList } from '../ui/story-list';
 
 @Component({
   selector: 'app-stock',
-  imports: [RouterLink, FanChart, DateList],
+  imports: [RouterLink, FanChart, DateList, StoryList],
   template: `
     @if (p(); as p) {
       <section class="hero">
@@ -50,10 +52,8 @@ import { FanChart } from '../ui/fan-chart';
       <section class="section wrap cols">
         <div>
           <h2>News</h2>
-          <ul class="news">
-            @for (n of news(); track n.url) { <li><h3><a [href]="n.url" target="_blank" rel="noopener">{{ n.title }}</a></h3><p class="small soft">{{ n.source }}, {{ n.age }}@if (n.mood) { <span class="mood {{ n.mood }}">{{ n.mood }}</span> }</p></li> }
-            @empty { <li class="soft">{{ detail.isLoading() ? 'Loading news…' : 'No recent stories found.' }}</li> }
-          </ul>
+          @if (news().length) { <app-story-list [items]="news()" [days]="false" /> }
+          @else { <p class="lede">{{ p.holding.kind === 'fund' ? 'Funds have no news of their own. The Market tab covers what moves them.' : feed.loaded() ? 'No stories in the last few days.' : 'Loading news…' }}</p> }
         </div>
         <div class="side">
           <h2>My plan</h2>
@@ -66,7 +66,7 @@ import { FanChart } from '../ui/fan-chart';
             <label class="sr" for="at">Price of one share in pounds</label><input id="at" name="at" class="box" type="number" inputmode="decimal" step="any" min="0" placeholder="£…" autocomplete="off" />
             <button class="btn">Set</button>
           </form>
-          <p class="small soft">You see an alert on your outlook when you open the site. It can’t notify you while it is closed.</p>
+          <p class="small soft">You see an alert above your news when you open the site. It can’t notify you while it is closed.</p>
           <ul class="set">@for (a of alerts(); track a.id) { <li><span class="num">{{ a.direction === 'above' ? 'Above' : 'Below' }} {{ exact(a.price_gbp) }}</span><button type="button" class="btn plain" (click)="drop(a.id)">Remove</button></li> }</ul>
         </div>
       </section>
@@ -96,15 +96,13 @@ import { FanChart } from '../ui/fan-chart';
     .rate .b { background: #2f929a; } .rate .h { background: light-dark(#b9c9c6, #4d6865); } .rate .s { background: #b92c1b; }
     .past li, .set li { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
     .set { margin-top: 10px; } .set li { grid-template-columns: 1fr auto; padding: 2px 0; }
-    .news li { padding: 13px 0; border-top: 1px solid var(--line); }
-    .news a { color: inherit; text-decoration: none; } .news a:hover { text-decoration: underline; }
-    .mood { margin-left: 10px; }
     form { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; margin-bottom: 8px; }
     @media (min-width: 900px) { .cols { grid-template-columns: 7fr 5fr; } }
   `,
 })
 export class Stock {
   protected readonly store = inject(Store);
+  protected readonly feed = inject(Feed);
   private readonly api = inject(Api);
   /** From the address */
   readonly symbol = input.required<string>();
@@ -138,12 +136,7 @@ export class Stock {
   });
   protected readonly past = computed(() => (this.more()?.history ?? []).filter((h) => h.actual !== null && h.estimate !== null).map((h) => ({ ...h, up: h.actual! >= h.estimate!, when: quarterText(h.period) })));
   protected readonly beats = computed(() => this.past().filter((h) => h.up).length);
-  protected readonly news = computed(() => {
-    const scanned = this.store.scans().flatMap((s) => s.news).filter((n) => n.symbol === this.symbol()).map((n) => ({ title: n.title, source: n.source, url: safeUrl(n.url), age: ago(n.when), mood: ['Positive', 'Neutral', 'Negative'].includes(n.mood ?? '') ? n.mood! : '' }));
-    const live = (this.more()?.news ?? []).map((n) => ({ title: n.title, source: n.source, url: safeUrl(n.url), age: ago(n.at), mood: '' }));
-    const seen = new Set<string>();
-    return [...scanned, ...live].filter((n): n is typeof n & { url: string } => !!n.url && !seen.has(n.url) && !!seen.add(n.url)).slice(0, 12);
-  });
+  protected readonly news = computed(() => this.feed.items().filter((n) => n.symbols.includes(this.symbol()) && n.kind !== 'Opinion').slice(0, 12));
 
   protected async note(text: string): Promise<void> {
     const p = this.p();

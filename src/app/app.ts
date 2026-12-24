@@ -77,9 +77,9 @@ export class App {
   protected readonly store = inject(Store);
   protected readonly inside = computed(() => this.store.mode() !== 'visitor');
   protected readonly pages = [
+    { path: '/news', name: 'News', icon: 'M4 5h16v14H4zM8 9h8M8 13h8M8 16h4' },
     { path: '/outlook', name: 'Outlook', icon: 'M3 12 21 4v16z' },
     { path: '/dates', name: 'Dates', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
-    { path: '/news', name: 'News', icon: 'M4 5h16v14H4zM8 9h8M8 13h8M8 16h4' },
     { path: '/holdings', name: 'Holdings', icon: 'M12 3v9h9A9 9 0 1 1 12 3zM16 3.9A9 9 0 0 1 20.1 8H16z' },
   ];
   constructor() {
