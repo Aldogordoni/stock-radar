@@ -1,5 +1,5 @@
 import { eventsOf, Told } from '../../../supabase/functions/news/events';
-import { about, companiesIn, empty, kindOf, named, parseFeed, tidy, toneOf, topicsOf } from '../../../supabase/functions/news/rules';
+import { about, companiesIn, empty, kindOf, minor, named, parseFeed, tidy, toneOf, topicsOf } from '../../../supabase/functions/news/rules';
 
 const tone = (t: string, source = 'Wire') => toneOf(t, kindOf(t, source, 'https://example.com/a'));
 const kind = (t: string, source = 'Wire', url = 'https://example.com/a') => kindOf(t, source, url);
@@ -74,6 +74,7 @@ describe('news rules', () => {
   it('finds companies by name, and tells Apple from an apple', () => {
     expect(companiesIn('Google says hacker stole code of two Gemini AI models').tickers).toEqual(['GOOGL']);
     expect(companiesIn('McDonald’s and Coca-Cola test new cups').tickers.sort()).toEqual(['KO', 'MCD']);
+    expect(['Aviat Networks amends credit agreement', 'Marathon Petroleum bought by David Taylor in 401(k) account', 'Apple appoints new chief operating officer', 'Dollar holds firm'].map(minor)).toEqual([true, true, false, false]);
     expect(companiesIn('Modders unlock cores on RTX 4090 cards').tickers).toEqual([]);
     expect(companiesIn('An apple a day, says a meta study').tickers).toEqual([]);
   });

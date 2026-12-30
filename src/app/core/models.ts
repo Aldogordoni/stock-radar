@@ -51,7 +51,7 @@ export interface Effect { name: string; symbol?: string; way: 'up' | 'down' | 'm
 export interface AnalysedEvent { title: string; topic: string; sure: 'Confirmed' | 'Reported' | 'Rumour'; what: string; why: string; effects: Effect[]; watch: string; links: { source: string; url: string }[] }
 export interface LookOut { symbol: string; name: string; sector: string; why: string; kind: 'News' | 'Rumour' | 'Results' | 'Deal'; way: 'up' | 'down' | 'mixed'; url?: string; source?: string }
 export interface SectorNote { name: string; way: 'up' | 'down' | 'mixed'; note: string }
-export interface Analysis { headline: string; intro: string; stories: number; sources: number; events: AnalysedEvent[]; look_out: LookOut[]; sectors: SectorNote[] }
+export interface Analysis { headline: string; /** For the widget, 60 letters at most */ brief?: string; intro: string; stories: number; sources: number; events: AnalysedEvent[]; look_out: LookOut[]; sectors: SectorNote[] }
 /** What anybody can see: the latest analysis, the best covered events and the newest headlines */
 export interface Headline { title: string; url: string; source: string; at: string; tone: Tone; kind: NewsKind; topic: string; symbols: string[] }
 export interface Front { at: string; analysis: { at: string; body: Analysis } | null; top: (Headline & { stories: number; sources: number })[]; latest: Headline[] }

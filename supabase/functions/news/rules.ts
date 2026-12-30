@@ -124,3 +124,6 @@ export function companiesIn(title: string): { tickers: string[]; names: Record<s
   const hit = FIND.filter(([, , r]) => r.test(title)).slice(0, 6);
   return { tickers: hit.map(([t]) => t), names: Object.fromEntries(hit.map(([t, n]) => [t, n])) };
 }
+/** Notices of small firms, and share dealings of politicians. The same news on a large company stays */
+export const minor = (title: string) => /\b401\(k\)|\b(sells?|buys?) .*\bbonds?\b|\bbought by \w+ \w+/i.test(title)
+  || (/\b(amends?|appoints?|names? .* as (its |new )?(chief|cfo|ceo|coo|director)|credit (agreement|facility)|completes? (the )?(sale|acquisition) of|debt financing|private placement|at-the-market|name change|annual meeting|(nyse|nasdaq).* (compliance|deficiency)|gaap eps)\b/i.test(title) && !companiesIn(title).tickers.length);

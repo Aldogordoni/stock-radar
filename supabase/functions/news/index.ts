@@ -3,7 +3,7 @@
 // It reads public feeds, sorts the stories and stores headline, source and link. Never the article itself.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { eventsOf } from './events.ts';
-import { about, companiesIn, empty, kindOf, parseFeed, Raw, shortName, tidy, toneOf, topicsOf } from './rules.ts';
+import { about, companiesIn, empty, kindOf, minor, parseFeed, Raw, shortName, tidy, toneOf, topicsOf } from './rules.ts';
 
 const ORIGINS = ['https://aldogordoni.github.io', 'http://localhost:4200'];
 const MIN = 60_000, DAY = 24 * 60 * MIN;
@@ -89,7 +89,7 @@ async function collect(symbols: string[], known: Record<string, string>, wide = 
       const src = due[next++];
       try {
         for (const x of await read(src)) {
-          if (Date.now() - x.at > (src.symbol ? 14 : /fed|boe/.test(src.id) ? 30 : 4) * DAY || empty(x.title)) continue;
+          if (Date.now() - x.at > (src.symbol ? 14 : /fed|boe/.test(src.id) ? 30 : 4) * DAY || empty(x.title) || (!src.symbol && minor(x.title))) continue;
           const id = await hash(x.key), old = rows.get(id);
           if (!x.tickers.length) Object.assign(x, companiesIn(x.title));
           const names = { ...x.names };
@@ -152,9 +152,10 @@ Deno.serve(async (req) => {
         admin.from('analyses').select('at,body').order('at', { ascending: false }).limit(1),
       ]);
       if (error) throw error;
+      const list = (news ?? []).filter((n) => !minor(n.title));
       const line = (n: { title: string; url: string; source: string; published_at: string; tone: string; kind: string; topics: string[]; symbols: string[] }) => ({ title: n.title, url: n.url, source: n.source, at: n.published_at, tone: n.tone, kind: n.kind, topic: n.topics[0] ?? '', symbols: n.symbols.slice(0, 3) });
-      const top = eventsOf(news ?? []).slice(0, 14).map((e) => ({ ...line(e.lead), at: e.last, stories: e.stories.length, sources: e.sources.length, tone: e.up > e.down ? 'Positive' : e.down > e.up ? 'Negative' : 'Neutral' }));
-      return new Response(JSON.stringify({ at: new Date().toISOString(), analysis: written?.[0] ?? null, top, latest: (news ?? []).slice(0, 80).map(line) }), { headers: { ...cors(req), 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=240' } });
+      const top = eventsOf(list).slice(0, 14).map((e) => ({ ...line(e.lead), at: e.last, stories: e.stories.length, sources: e.sources.length, tone: e.up > e.down ? 'Positive' : e.down > e.up ? 'Negative' : 'Neutral' }));
+      return new Response(JSON.stringify({ at: new Date().toISOString(), analysis: written?.[0] ?? null, top, latest: list.slice(0, 120).map(line) }), { headers: { ...cors(req), 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=240' } });
     } catch (e) { console.error(e); return reply(500, { error: 'News is not available right now.' }); }
   }
   if (req.method !== 'POST') return reply(405, { error: 'Use POST' });
