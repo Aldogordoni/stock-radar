@@ -3,6 +3,7 @@
 // It reads public feeds, sorts the stories and stores headline, source and link. Never the article itself.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { eventsOf } from './events.ts';
+import { addDevice, keys, notify, test } from './notify.ts';
 import { about, companiesIn, empty, kindOf, minor, parseFeed, Raw, shortName, tidy, toneOf, topicsOf } from './rules.ts';
 
 const ORIGINS = ['https://aldogordoni.github.io', 'http://localhost:4200'];
@@ -145,6 +146,9 @@ async function followed(user?: string): Promise<{ symbols: string[]; names: Reco
 Deno.serve(async (req) => {
   const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json' } });
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) });
+  if (req.method === 'GET' && new URL(req.url).searchParams.has('key')) {
+    try { return reply(200, { key: (await keys(admin)).pub }); } catch (e) { console.error(e); return reply(500, { error: 'Notifications are not available right now.' }); }
+  }
   if (req.method === 'GET') {
     try {
       const [{ data: news, error }, { data: written }] = await Promise.all([
@@ -167,13 +171,26 @@ Deno.serve(async (req) => {
       const { symbols, names } = await followed();
       const result = await collect(symbols, names, true);
       await admin.from('news').delete().lt('published_at', new Date(Date.now() - KEEP_DAYS * DAY).toISOString());
-      return reply(200, result);
+      // Notifications never stop the feed
+      let sent = 0;
+      try { sent = await notify(admin, followed); } catch (e) { console.error('notify', e); }
+      return reply(200, { ...result, sent });
     }
     const bearer = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
     const { data: who } = await admin.auth.getUser(bearer);
     if (!who?.user) return reply(401, { error: 'Sign in first.' });
     const { data: member } = await admin.from('members').select('user_id').eq('user_id', who.user.id).maybeSingle();
     if (!member) return reply(403, { error: 'This account is not approved.' });
+    const body = await req.json().catch(() => ({}));
+    if (body?.action === 'device') {
+      const wrong = await addDevice(admin, who.user.id, body.sub);
+      return wrong ? reply(400, { error: wrong }) : reply(200, { ok: true });
+    }
+    if (body?.action === 'forget') {
+      await admin.from('push_devices').delete().eq('user_id', who.user.id).eq('endpoint', String(body.endpoint ?? ''));
+      return reply(200, { ok: true });
+    }
+    if (body?.action === 'test') return reply(200, { sent: await test(admin, who.user.id) });
     const { symbols, names } = await followed(who.user.id);
     return reply(200, await collect(symbols, names));
   } catch (e) {

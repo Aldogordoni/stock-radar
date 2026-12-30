@@ -30,6 +30,7 @@ export const routes: Routes = [
   { path: 'dates', title: 'Dates | Stock Radar', canActivate: [withPortfolio], loadComponent: () => import('./pages/dates').then((m) => m.Dates) },
   { path: 'holdings', title: 'Holdings | Stock Radar', canActivate: [withPortfolio], loadComponent: () => import('./pages/holdings').then((m) => m.Holdings) },
   { path: 'stock/:symbol', title: 'Share | Stock Radar', loadComponent: () => import('./pages/stock').then((m) => m.Stock) },
+  { path: 'alerts', title: 'Notifications | Stock Radar', canActivate: [members], loadComponent: () => import('./pages/alerts').then((m) => m.Alerts) },
   { path: 'account', title: 'Account | Stock Radar', canActivate: [members], loadComponent: () => import('./pages/account').then((m) => m.Account) },
   { path: 'sign-in', title: 'Sign in | Stock Radar', loadComponent: () => import('./pages/sign-in').then((m) => m.SignIn) },
   { path: 'join', title: 'Join | Stock Radar', loadComponent: () => import('./pages/join').then((m) => m.Join) },

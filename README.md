@@ -23,6 +23,7 @@ The Today and Live pages are open to everybody. Without an account, open `/demo`
 `supabase/migrations` holds the schema and `supabase/functions` the three server functions:
 
 - `news` collects the feed. The database calls it every 10 minutes. `news/rules.ts` sorts the stories and `news/events.ts` puts those on one event together. A plain GET returns the latest analysis and headlines, with nothing personal in it
+  It also sends the notifications: `important.ts` decides, `notify.ts` applies each person’s settings, `push.ts` encrypts and signs. The key pair is made by the function itself and stays in the database
 - `market` fetches and caches prices, swings, ratings and results dates
 - `accounts` handles invites and joining
 

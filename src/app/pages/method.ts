@@ -14,6 +14,8 @@ import { Component } from '@angular/core';
       <h2>The live feed</h2>
       <p>Every 10 minutes the site reads the public feeds of CNBC, The Wall Street Journal, MarketWatch, Investing.com, Fortune, TechCrunch, Tom’s Hardware, 9to5Mac, Al Jazeera, Sky News, Seeking Alpha, Nasdaq (which carries RTTNews, Barchart, Zacks, The Motley Fool and others), the Federal Reserve and the Bank of England. About 80 large companies of all sectors have a feed of their own, and so has every share you follow. Stories stay for 45 days, and each one opens on the publisher’s own site.</p>
       <p>A rumour is a headline with words such as “reportedly”, “in talks” or “sources”. An opinion piece comes from a commentary site or asks whether to buy. Those stay hidden until you ask for them.</p>
+      <h2>Notifications</h2>
+      <p>After each check the site looks for events worth an alert. It counts how many separate outlets carry the event, whether it names a share you follow, and whether the wording points to something serious, such as a takeover, an investigation, a breach, a forecast cut or a rate decision. Round-ups and comment don’t count. You get at most 8 normal alerts in 24 hours, plus the very biggest ones, and never two on the same event. These are fixed rules, so now and then one will miss something or pick a story you don’t care about.</p>
       <h2>The tone</h2>
       <p>Positive, neutral or negative comes from the wording of the headline alone, by fixed rules. It says how the news sounds, not where the price will go, and it can be wrong. Where the wording is unclear, the story stays unmarked.</p>
       <h2>Shares that come up often</h2>
@@ -31,7 +33,7 @@ import { Component } from '@angular/core';
       <h2>What it is not</h2>
       <p>It is not financial advice, and it never tells you to buy or sell. If you need advice on your own situation, speak to an adviser authorised by the Financial Conduct Authority.</p>
       <h2>Privacy</h2>
-      <p>Your holdings are stored in a private database where each account can read only its own rows. The admin can approve people, but can’t open their portfolio on the site. There are no adverts and no tracking.</p>
+      <p>Your holdings are stored in a private database where each account can read only its own rows. The admin can approve people, but can’t open their portfolio on the site. If you turn on notifications, the address of your device is stored too, and is deleted when you turn them off or sign out. There are no adverts and no tracking.</p>
     </article>
   `,
   styles: `h2 { margin: 36px 0 8px; } p { max-width: 68ch; } p + p { margin-top: 12px; }`,

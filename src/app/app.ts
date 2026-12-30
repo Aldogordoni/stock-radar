@@ -22,7 +22,7 @@ import { Store } from './core/store';
             }
         </nav>
         <div class="end">
-          @if (store.mode() === 'member') { <a routerLink="/account" class="quiet">Account</a> }
+          @if (store.mode() === 'member') { <a routerLink="/alerts" class="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21.5h4" /></svg></a> <a routerLink="/account" class="quiet">Account</a> }
           @else { <a routerLink="/sign-in" class="quiet">Sign in</a> }
         </div>
       </div>
@@ -52,7 +52,9 @@ import { Store } from './core/store';
     nav a:hover, nav a.on { color: var(--on-deep); }
     nav a.on { background: #ffffff1f; }
     nav svg { display: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .end { margin-left: auto; }
+    .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .bell { display: grid; place-items: center; width: 44px; height: 44px; color: var(--on-deep); }
+    .bell svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .quiet { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-deep); font-weight: 600; font-size: 16px; }
     .demo { background: #f4cd6e; color: #2b2205; font-size: 15px; font-weight: 500; padding-block: 9px; }
     .demo span { display: block; }

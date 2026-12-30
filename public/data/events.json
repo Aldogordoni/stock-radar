@@ -36,6 +36,18 @@
   "source_url": "https://www.gov.uk/bank-holidays"
  },
  {
+  "id": "2026-12-30-rates-fed-minutes",
+  "day": "2026-12-30",
+  "time_text": "7pm UK time",
+  "title": "US Fed minutes",
+  "detail": "The notes of the December rate meeting. They show how close the next move is.",
+  "kind": "rates",
+  "symbol": null,
+  "confirmed": true,
+  "source_name": "CNBC",
+  "source_url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html"
+ },
+ {
   "id": "2027-01-01-market-64",
   "day": "2027-01-01",
   "time_text": "",

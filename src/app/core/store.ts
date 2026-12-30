@@ -4,6 +4,7 @@ import { DEMO_HOLDINGS } from './demo';
 import { Feed } from './feed';
 import { daysUntil } from './format';
 import { Alert, Holding, LiveRow, MarketEvent, Member, Overview, Position, Watch } from './models';
+import { Push } from './push';
 import { estimateOf, INSIDE, portfolioVol } from './outlook';
 
 export type Mode = 'visitor' | 'demo' | 'member';
@@ -14,6 +15,7 @@ const SAME_RESULT = 45;
 export class Store {
   private readonly api = inject(Api);
   private readonly feed = inject(Feed);
+  private readonly push = inject(Push);
   private started?: Promise<void>;
 
   readonly mode = signal<Mode>('visitor');
@@ -203,7 +205,10 @@ export class Store {
     await this.load();
   }
   async signOut(): Promise<void> {
-    if (this.mode() === 'member') await this.api.signOut();
+    if (this.mode() === 'member') {
+      await this.push.turnOff().catch(() => undefined);
+      await this.api.signOut();
+    }
     for (const s of [this.holdings, this.watchlist, this.alerts]) (s as { set(v: never[]): void }).set([]);
     this.feed.close();
     this.market.set(null);

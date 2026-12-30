@@ -55,6 +55,9 @@ export interface Analysis { headline: string; /** For the widget, 60 letters at 
 /** What anybody can see: the latest analysis, the best covered events and the newest headlines */
 export interface Headline { title: string; url: string; source: string; at: string; tone: Tone; kind: NewsKind; topic: string; symbols: string[] }
 export interface Front { at: string; analysis: { at: string; body: Analysis } | null; top: (Headline & { stories: number; sources: number })[]; latest: Headline[] }
+export interface PushSettings { level: 'all' | 'biggest' | 'none'; quiet: boolean; digest: boolean; /** Minutes after midnight in London */ digest_at: number }
+/** A notification that was sent */
+export interface Notice { id: string; at: string; kind: 'news' | 'summary'; level: number; title: string; body: string; symbol: string | null; links: { source: string; url: string }[] }
 export interface SavedStory {
   news_id: string;
   title: string;

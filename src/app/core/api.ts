@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { Alert, Detail, Front, Holding, MarketEvent, Member, NewsItem, Overview, SavedStory, Watch } from './models';
+import { Alert, Detail, Front, Holding, MarketEvent, Member, NewsItem, Notice, Overview, PushSettings, SavedStory, Watch } from './models';
 
 /** Both values are public by design: row security decides who reads what */
 const URL_BASE = 'https://ysawyyyhfgtuvqkpyhpl.supabase.co';
@@ -107,6 +107,28 @@ export class Api {
   }
   async dropStory(id: string): Promise<void> {
     await this.ok((await this.db()).from('saved_news').delete().eq('news_id', id));
+  }
+  async pushKey(): Promise<string> {
+    const r = await fetch(`${URL_BASE}/functions/v1/news?key`);
+    if (!r.ok) throw new Error('Notifications are not available right now.');
+    return (await r.json()).key;
+  }
+  addDevice(sub: PushSubscriptionJSON): Promise<unknown> { return this.call('news', { action: 'device', sub }); }
+  forgetDevice(endpoint: string): Promise<unknown> { return this.call('news', { action: 'forget', endpoint }); }
+  testPush(): Promise<{ sent: number }> { return this.call('news', { action: 'test' }); }
+  async pushEndpoints(): Promise<string[]> {
+    return ((await this.ok((await this.db()).from('push_devices').select('endpoint'))) ?? []).map((d) => d.endpoint as string);
+  }
+  async pushSettings(): Promise<PushSettings | null> {
+    return (await this.ok((await this.db()).from('push_settings').select('level,quiet,digest,digest_at').maybeSingle())) as PushSettings | null;
+  }
+  async savePushSettings(s: PushSettings): Promise<void> {
+    const { level, quiet, digest, digest_at } = s, db = await this.db(), user = (await db.auth.getSession()).data.session?.user.id;
+    const changed = await this.ok(db.from('push_settings').update({ level, quiet, digest, digest_at }).eq('user_id', user ?? '').select('level'));
+    if (!changed?.length) await this.ok(db.from('push_settings').insert({ level, quiet, digest, digest_at }));
+  }
+  async notices(): Promise<Notice[]> {
+    return ((await this.ok((await this.db()).from('notices').select('id,at,kind,level,title,body,symbol,links').order('at', { ascending: false }).limit(100))) ?? []) as Notice[];
   }
   async setIsaPaid(user: string, amount: number): Promise<void> {
     await this.ok((await this.db()).from('members').update({ isa_paid: amount }).eq('user_id', user));

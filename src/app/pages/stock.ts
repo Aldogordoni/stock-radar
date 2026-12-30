@@ -62,7 +62,7 @@ import { StoryList } from '../ui/story-list';
               <label class="sr" for="at">Price of one share in pounds</label><input id="at" name="at" class="box" type="number" inputmode="decimal" step="any" min="0" placeholder="£…" autocomplete="off" />
               <button class="btn">Set</button>
             </form>
-            <p class="small soft">You see an alert on the Today page when you open the site. It can’t notify you while it is closed.</p>
+            <p class="small soft">You see a price alert on the Today page when you open the site. Your phone gets news alerts, not these.</p>
             <ul class="set">@for (a of alerts(); track a.id) { <li><span class="num">{{ a.direction === 'above' ? 'Above' : 'Below' }} {{ exact(a.price_gbp) }}</span><button type="button" class="btn plain" (click)="drop(a.id)">Remove</button></li> }</ul>
           </details>
         }
