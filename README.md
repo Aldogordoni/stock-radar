@@ -1,6 +1,6 @@
 # Stock Radar
 
-A live news feed for the shares you own, with the dates that could move them and how far they usually swing. Information, not financial advice.
+Market news from more than 20 outlets, grouped by event and explained: what happened, why it matters and which shares it touches. Tech first, all sectors covered. Information, not financial advice.
 
 **Live site:** https://aldogordoni.github.io/stock-radar/
 
@@ -16,13 +16,13 @@ npm start        # http://localhost:4200
 npm test
 ```
 
-Without an account, open `/demo` for a sample portfolio.
+The Today and Live pages are open to everybody. Without an account, open `/demo` to try the rest with sample shares.
 
 ## Backend
 
 `supabase/migrations` holds the schema and `supabase/functions` the three server functions:
 
-- `news` collects the feed. The database calls it every 15 minutes, and `news/rules.ts` sorts the stories
+- `news` collects the feed. The database calls it every 10 minutes. `news/rules.ts` sorts the stories and `news/events.ts` puts those on one event together. A plain GET returns the latest analysis and headlines, with nothing personal in it
 - `market` fetches and caches prices, swings, ratings and results dates
 - `accounts` handles invites and joining
 
@@ -37,7 +37,8 @@ The project address and publishable key in `src/app/core/api.ts` are public by d
 
 ## Where things are
 
-- `core/feed.ts`, `core/talked.ts` and `pages/news.ts`: the feed
+- `pages/today.ts`: the analysis, what is being covered right now and stocks to look out for. The written analysis is a row in the `analyses` table (shape: `Analysis` in `core/models.ts`)
+- `core/feed.ts`, `pages/live.ts` and `pages/shares.ts`: the full feed, and the news per share
 - `core/outlook.ts`: the range maths, with its assumptions
 - `core/trading212.ts`: import of a Trading 212 history file
 - `public/data/events.json`: general dates for 2027, each with its source

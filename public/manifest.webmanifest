@@ -1,8 +1,8 @@
 {
  "name": "Stock Radar",
  "short_name": "Stock Radar",
- "description": "Every story on your shares in one feed",
- "start_url": "./news",
+ "description": "The market news, explained",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#08393e",

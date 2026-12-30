@@ -14,15 +14,13 @@ import { Store } from './core/store';
           <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 16 28 4v24z" fill="#2f929a" /><path d="M4 16 28 10v12z" fill="#eef7f5" /><circle cx="20" cy="16" r="3.4" fill="#f4cd6e" /></svg>
           Stock Radar
         </a>
-        @if (inside()) {
-          <nav aria-label="Main">
-            @for (p of pages; track p.path) {
-              <a [routerLink]="p.path" routerLinkActive="on" ariaCurrentWhenActive="page">
+        <nav aria-label="Main">
+            @for (p of pages(); track p.path) {
+              <a [routerLink]="p.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: p.path === '/' }" ariaCurrentWhenActive="page">
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path [attr.d]="p.icon" /></svg>{{ p.name }}
               </a>
             }
-          </nav>
-        }
+        </nav>
         <div class="end">
           @if (store.mode() === 'member') { <a routerLink="/account" class="quiet">Account</a> }
           @else { <a routerLink="/sign-in" class="quiet">Sign in</a> }
@@ -30,14 +28,14 @@ import { Store } from './core/store';
       </div>
     </header>
     @if (store.mode() === 'demo') {
-      <p class="demo"><span class="wrap">This is a sample portfolio. Try anything, nothing is saved. <a routerLink="/join">Join with an invite</a></span></p>
+      <p class="demo"><span class="wrap">You are looking around with sample shares. Nothing is saved. <a routerLink="/join">Join with an invite</a></span></p>
     }
     @if (store.problem()) { <p class="demo" role="alert"><span class="wrap">{{ store.problem() }}</span></p> }
     @if (newer()) { <p class="demo" role="status"><span class="wrap">A new version of the site is ready. <button type="button" (click)="reload()">Load it</button></span></p> }
     <main id="main" tabindex="-1"><router-outlet /></main>
     <footer>
       <div class="wrap">
-        <p>Stock Radar gives information, not financial advice. Ranges describe past swings, not a forecast. The value of investments can fall as well as rise, and you can get back less than you put in.</p>
+        <p>Stock Radar gives information, not financial advice. The analysis is written by an AI from news reports and can be wrong, so open the source before you act on it. The value of investments can fall as well as rise, and you can get back less than you put in.</p>
         <p><a routerLink="/method">How it works</a></p>
       </div>
     </footer>
@@ -78,13 +76,14 @@ import { Store } from './core/store';
 })
 export class App {
   protected readonly store = inject(Store);
-  protected readonly inside = computed(() => this.store.mode() !== 'visitor');
-  protected readonly pages = [
-    { path: '/news', name: 'News', icon: 'M4 5h16v14H4zM8 9h8M8 13h8M8 16h4' },
-    { path: '/outlook', name: 'Outlook', icon: 'M3 12 21 4v16z' },
-    { path: '/dates', name: 'Dates', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
-    { path: '/holdings', name: 'Holdings', icon: 'M12 3v9h9A9 9 0 1 1 12 3zM16 3.9A9 9 0 0 1 20.1 8H16z' },
+  private readonly all = [
+    { path: '/', name: 'Today', icon: 'M4 5h16v14H4zM8 9h8M8 13h8M8 16h4', open: true },
+    { path: '/live', name: 'Live', icon: 'M3 12h4l3-7 4 14 3-7h4', open: true },
+    { path: '/shares', name: 'Shares', icon: 'M5 20V10M12 20V4M19 20v-7', open: false },
+    { path: '/dates', name: 'Dates', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', open: false },
   ];
+  /** Shares and dates need somebody's list */
+  protected readonly pages = computed(() => this.all.filter((p) => p.open || this.store.mode() !== 'visitor'));
   protected readonly newer = signal(false);
   protected reload = () => location.reload();
 

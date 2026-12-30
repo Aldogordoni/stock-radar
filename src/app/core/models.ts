@@ -28,14 +28,6 @@ export interface MarketEvent {
   source_url: string;
 }
 
-export interface Story {
-  symbol: string;
-  title: string;
-  source: string;
-  url: string;
-  when: string;
-  mood?: string;
-}
 export type NewsKind = 'News' | 'Results' | 'Rumour' | 'Opinion' | 'Official';
 export type Tone = 'Positive' | 'Neutral' | 'Negative';
 /** One story of the live feed */
@@ -52,29 +44,23 @@ export interface NewsItem {
   tone: Tone;
   general: boolean;
   added_at: string;
+  summary?: string;
 }
+/** Written analysis of the news. The same for everybody */
+export interface Effect { name: string; symbol?: string; way: 'up' | 'down' | 'mixed'; why: string }
+export interface AnalysedEvent { title: string; topic: string; sure: 'Confirmed' | 'Reported' | 'Rumour'; what: string; why: string; effects: Effect[]; watch: string; links: { source: string; url: string }[] }
+export interface LookOut { symbol: string; name: string; sector: string; why: string; kind: 'News' | 'Rumour' | 'Results' | 'Deal'; way: 'up' | 'down' | 'mixed'; url?: string; source?: string }
+export interface SectorNote { name: string; way: 'up' | 'down' | 'mixed'; note: string }
+export interface Analysis { headline: string; intro: string; stories: number; sources: number; events: AnalysedEvent[]; look_out: LookOut[]; sectors: SectorNote[] }
+/** What anybody can see: the latest analysis, the best covered events and the newest headlines */
+export interface Headline { title: string; url: string; source: string; at: string; tone: Tone; kind: NewsKind; topic: string; symbols: string[] }
+export interface Front { at: string; analysis: { at: string; body: Analysis } | null; top: (Headline & { stories: number; sources: number })[]; latest: Headline[] }
 export interface SavedStory {
   news_id: string;
   title: string;
   url: string;
   source: string;
   published_at: string;
-}
-export interface RadarPick {
-  symbol: string;
-  name: string;
-  title: string;
-  theme: string;
-  kind: string;
-  url: string;
-  mood?: string;
-}
-export interface Scan {
-  id: string;
-  at: string;
-  headline: string;
-  news: Story[];
-  radar: RadarPick[];
 }
 
 export interface Alert {

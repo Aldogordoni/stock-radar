@@ -17,7 +17,7 @@ import { Store } from '../core/store';
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
         <button class="btn main" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
       </form>
-      <p class="soft">New here, or forgot your password? <a routerLink="/join">Use an invite code</a>, or <a routerLink="/demo">try the sample portfolio</a>.</p>
+      <p class="soft">New here, or forgot your password? <a routerLink="/join">Use an invite code</a>, or <a routerLink="/demo">look around with sample shares</a>.</p>
     </section>
   `,
   styles: `form { display: grid; gap: 18px; max-width: 420px; margin: 24px 0; }`,
@@ -38,7 +38,7 @@ export class SignIn {
     void submit(this.f, async () => {
       this.busy.set(true);
       this.error.set('');
-      try { await this.store.signIn(this.model().email, this.model().password); await this.router.navigateByUrl('/news'); }
+      try { await this.store.signIn(this.model().email, this.model().password); await this.router.navigateByUrl('/'); }
       catch (x) { this.error.set((x as Error).message); }
       this.busy.set(false);
     });

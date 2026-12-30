@@ -1,4 +1,5 @@
-import { about, empty, kindOf, named, parseFeed, tidy, toneOf, topicsOf } from '../../../supabase/functions/news/rules';
+import { eventsOf, Told } from '../../../supabase/functions/news/events';
+import { about, companiesIn, empty, kindOf, named, parseFeed, tidy, toneOf, topicsOf } from '../../../supabase/functions/news/rules';
 
 const tone = (t: string, source = 'Wire') => toneOf(t, kindOf(t, source, 'https://example.com/a'));
 const kind = (t: string, source = 'Wire', url = 'https://example.com/a') => kindOf(t, source, url);
@@ -69,5 +70,31 @@ describe('news rules', () => {
     expect(empty('Singapore Stock Market Tipped To Open In The Green')).toBe(true);
     expect(empty('Higher Open Predicted For China Stock Market')).toBe(true);
     expect(empty('Oil prices slide after talks')).toBe(false);
+  });
+  it('finds companies by name, and tells Apple from an apple', () => {
+    expect(companiesIn('Google says hacker stole code of two Gemini AI models').tickers).toEqual(['GOOGL']);
+    expect(companiesIn('McDonald’s and Coca-Cola test new cups').tickers.sort()).toEqual(['KO', 'MCD']);
+    expect(companiesIn('An apple a day, says a meta study').tickers).toEqual([]);
+  });
+  it('reads a date without a time zone as UTC', () => {
+    const [a] = parseFeed('<item><title>Oil dips</title><link>https://www.investing.com/news/x-1</link><pubDate>2026-12-29 22:36:35</pubDate></item>', 'Investing.com');
+    expect(new Date(a.at).toISOString()).toBe('2026-12-29T22:36:35.000Z');
+    expect(a.source).toBe('Investing.com');
+  });
+  it('drops advice columns, sport and fund payouts', () => {
+    for (const t of ['My brother kindly took in our father. What can I do?', 'Corgi MSTR 2x Daily ETF declares $1.2231 dividend', 'Premier League: late goal decides derby', 'Why Uber (UBER) Dipped More Than Broader Market Today']) expect(empty(t)).toBe(true);
+    for (const t of ['Trump says U.S. has total control of Hormuz', 'Meta recalls smart glasses', 'Oracle raises dividend']) expect(empty(t)).toBe(false);
+  });
+  it('puts stories on one event together, and leaves lookalikes apart', () => {
+    const now = Date.parse('2026-12-30T00:00:00Z');
+    const n = (id: string, source: string, title: string, topics: string[] = []): Told => ({ id, source, title, url: 'https://e.com/' + id, published_at: '2026-12-29T2' + id + ':00:00Z', symbols: [], topics, kind: 'News', tone: 'Neutral' });
+    const list = eventsOf([
+      n('0', 'WSJ', 'Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips', ['AI and chips']),
+      n('1', 'TechCrunch', 'Megaspeed now faces criminal charges in Singapore', ['AI and chips']),
+      n('2', 'CNBC', 'Oil slips as tankers pass Hormuz again'),
+      n('3', 'Seeking Alpha', 'Oracle GAAP EPS of $1.10, revenue of $20B'), n('3', 'Seeking Alpha', 'Nike GAAP EPS of $0.40, revenue of $12B'),
+    ], now);
+    expect(list[0].stories.map((s) => s.source).sort()).toEqual(['TechCrunch', 'WSJ']);
+    expect(list).toHaveLength(4);
   });
 });

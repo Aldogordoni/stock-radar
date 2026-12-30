@@ -1,4 +1,4 @@
-import { Holding, Scan } from './models';
+import { Holding } from './models';
 
 /** An invented portfolio for visitors. Nobody's real holdings */
 const row = (symbol: string, name: string, kind: Holding['kind'], market: Holding['market'], quantity: number, cost_gbp: number, last_price_gbp: number): Holding => ({

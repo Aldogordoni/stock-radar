@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { Alert, Detail, Holding, MarketEvent, Member, NewsItem, Overview, SavedStory, Scan, Watch } from './models';
+import { Alert, Detail, Front, Holding, MarketEvent, Member, NewsItem, Overview, SavedStory, Watch } from './models';
 
 /** Both values are public by design: row security decides who reads what */
 const URL_BASE = 'https://ysawyyyhfgtuvqkpyhpl.supabase.co';
@@ -76,13 +76,24 @@ export class Api {
   async events(): Promise<MarketEvent[]> {
     return ((await this.ok((await this.db()).from('events').select('*').order('day'))) ?? []) as MarketEvent[];
   }
-  async scans(): Promise<Scan[]> {
-    return ((await this.ok((await this.db()).from('scans').select('*').order('at', { ascending: false }).limit(10))) ?? []) as Scan[];
+  /** Open to everybody, so it needs neither the library nor a session */
+  async front(): Promise<Front> {
+    const r = await fetch(`${URL_BASE}/functions/v1/news`);
+    if (!r.ok) throw new Error('The news couldn’t be loaded.');
+    return r.json();
   }
-  async news(since?: string): Promise<NewsItem[]> {
-    let q = (await this.db()).from('news').select('id,title,url,source,published_at,symbols,names,topics,kind,tone,general,added_at');
-    if (since) q = q.gt('added_at', since);
-    return ((await this.ok(q.order('published_at', { ascending: false }).limit(600))) ?? []) as NewsItem[];
+  /** Newest first. Opinion pieces come apart, or they would crowd out the news */
+  async news(o: { since?: string; before?: string } = {}): Promise<NewsItem[]> {
+    const db = await this.db();
+    const part = (opinion: boolean, limit: number) => {
+      let q = db.from('news').select('id,title,url,source,published_at,symbols,names,topics,kind,tone,general,added_at,summary');
+      q = opinion ? q.eq('kind', 'Opinion') : q.neq('kind', 'Opinion');
+      if (o.since) q = q.gt('added_at', o.since);
+      if (o.before) q = q.lt('published_at', o.before);
+      return this.ok(q.order('published_at', { ascending: false }).limit(limit));
+    };
+    const [news, opinion] = await Promise.all([part(false, 1000), part(true, 300)]);
+    return [...(news ?? []), ...(opinion ?? [])] as NewsItem[];
   }
   /** Reads the news sources now, for this person's shares */
   collectNews(): Promise<{ added: number }> {

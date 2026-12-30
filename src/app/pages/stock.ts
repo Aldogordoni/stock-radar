@@ -1,88 +1,88 @@
 import { Component, computed, inject, input, resource, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Api } from '../core/api';
-import { gbp, gbpChange, pct, pctChange, qty, quarterText, stampText } from '../core/format';
+import { dayText, gbp, gbpChange, pct, pctChange, quarterText, stampText } from '../core/format';
 import { Feed } from '../core/feed';
-import { INSIDE, rangeOf, riseToBreakEven, usualMove } from '../core/outlook';
+import { INSIDE, riseToBreakEven, usualMove } from '../core/outlook';
 import { Store } from '../core/store';
 import { DateList } from '../ui/date-list';
-import { FanChart } from '../ui/fan-chart';
+import { EventList } from '../ui/event-list';
 import { StoryList } from '../ui/story-list';
 
 @Component({
   selector: 'app-stock',
-  imports: [RouterLink, FanChart, DateList, StoryList],
+  imports: [DateList, EventList, StoryList],
   template: `
-    @if (p(); as p) {
-      <section class="hero">
-        <div class="wrap">
-          <p class="back"><a routerLink="/holdings">All holdings</a></p>
-          <h1>{{ p.holding.name || p.holding.symbol }} usually stays within {{ share(month()) }} over a month</h1>
-          <p class="say num">Your {{ shares(p.holding.quantity) }} shares are worth {{ exact(p.value) }}, {{ change(p.gain) }} ({{ percent(p.gainPct) }}). One share is {{ exact(p.price) }}@if (p.change !== null) {, {{ percent(p.change) }} on the day}.</p>
-          <app-fan-chart [value]="p.value" [vol]="p.vol" [days]="91" [events]="dates()" [name]="p.holding.name" />
-          <p class="key">Three months ahead. About 2 times in 3 your holding ends between {{ exact(range().low) }} and {{ exact(range().high) }}, if it swings as it has lately. {{ p.volMeasured ? 'Measured from its recent prices.' : 'This uses a rough estimate of its swings.' }} Price from {{ stamp(p.priceAt) }}.</p>
-        </div>
-      </section>
-      <section class="section wrap cols">
-        <div>
-          <h2>What could move it</h2>
-          @if (dates().length) { <app-date-list [events]="dates()" [full]="true" [linked]="false" /> }
-          @else { <p class="lede">{{ p.holding.kind === 'fund' ? 'A fund has no results day. It moves with the companies in it and with interest rates.' : 'No date is known for this company yet.' }}</p> }
-        </div>
-        <div class="side">
-          <h2>Where it stands</h2>
-          <dl>
-            <div><dt>Share of your money</dt><dd class="num">{{ share(p.weight) }}</dd></div>
-            @if (rise() > 0) { <div><dt>Rise needed to get back to what you paid</dt><dd class="num">{{ share(rise()) }}</dd></div> }
-            <div><dt>If the market falls 10%</dt><dd class="num">about {{ percent(p.beta * -0.1) }}</dd></div>
-            @if (place() !== null) { <div><dt>Between its lowest and highest price in a year</dt><dd><span class="year"><i [style.left.%]="place()"></i></span></dd></div> }
-            @if (insideOf().length) { <div><dt>Also inside your funds</dt><dd>{{ insideOf().join(', ') }}</dd></div> }
-          </dl>
-          @if (rating(); as r) {
-            <h3>{{ r.buy }} of {{ r.total }} analysts say buy</h3>
-            <div class="rate" role="img" [attr.aria-label]="r.buy + ' buy, ' + r.hold + ' hold, ' + r.sell + ' sell'"><i class="b" [style.flex]="r.buy"></i><i class="h" [style.flex]="r.hold"></i><i class="s" [style.flex]="r.sell"></i></div>
-            <p class="small soft">{{ r.hold }} say hold and {{ r.sell }} say sell. Analysts lean towards buy in general, so watch for changes rather than the level.</p>
-          }
-          @if (past().length) {
-            <h3>Beat forecasts in {{ beats() }} of its last {{ past().length }} results</h3>
-            <ul class="past">@for (h of past(); track h.period) { <li class="num"><span>{{ h.when }}</span><span class="soft">{{ h.actual }} against {{ h.estimate }}</span><strong [class.rise]="h.up" [class.fall]="!h.up">{{ h.up ? 'Beat' : 'Missed' }}</strong></li> }</ul>
-          }
-        </div>
-      </section>
-      <section class="section wrap cols">
-        <div>
-          <h2>News</h2>
-          @if (news().length) { <app-story-list [items]="news()" [days]="false" /> }
-          @else { <p class="lede">{{ p.holding.kind === 'fund' ? 'Funds have no news of their own. The Market tab covers what moves them.' : feed.loaded() ? 'No stories in the last few days.' : 'Loading news…' }}</p> }
-        </div>
-        <div class="side">
-          <h2>My plan</h2>
-          <label class="field"><span>Why I own it, and what would change my mind</span>
-            <textarea maxlength="2000" autocomplete="off" [value]="p.holding.note" (change)="note($any($event.target).value)"></textarea>
-            <small aria-live="polite">{{ saved() || 'Writing it down now helps when the price is jumping around.' }}</small></label>
-          <h3>Price alerts</h3>
-          <form (submit)="alert($event)">
-            <label class="sr" for="dir">Direction</label><select id="dir" name="dir" class="box"><option value="below">Below</option><option value="above">Above</option></select>
-            <label class="sr" for="at">Price of one share in pounds</label><input id="at" name="at" class="box" type="number" inputmode="decimal" step="any" min="0" placeholder="£…" autocomplete="off" />
-            <button class="btn">Set</button>
-          </form>
-          <p class="small soft">You see an alert above your news when you open the site. It can’t notify you while it is closed.</p>
-          <ul class="set">@for (a of alerts(); track a.id) { <li><span class="num">{{ a.direction === 'above' ? 'Above' : 'Below' }} {{ exact(a.price_gbp) }}</span><button type="button" class="btn plain" (click)="drop(a.id)">Remove</button></li> }</ul>
-        </div>
-      </section>
-    } @else {
-      <section class="section wrap"><h1>{{ store.loading() ? 'Loading…' : 'You don’t hold ' + symbol() }}</h1><p class="lede"><a routerLink="/holdings">Back to your holdings</a></p></section>
-    }
+    <section class="hero">
+      <div class="wrap">
+        <h1>{{ name() }}</h1>
+        <p class="say num">{{ mood() }}@if (p(); as p) { One share is {{ exact(p.price) }}@if (p.change !== null) {, {{ percent(p.change) }} on the day}. }@if (dates()[0]; as e) { Next date: {{ e.title }}, {{ day(e.day) }}. }</p>
+        @if (store.mode() !== 'visitor' && !p()) { <p class="go"><button type="button" class="btn line" (click)="follow()">{{ store.followed().has(symbol()) ? 'Stop following' : 'Follow' }}</button></p> }
+        @if (saved()) { <p class="say" aria-live="polite">{{ saved() }}</p> }
+      </div>
+    </section>
+    <section class="section wrap cols">
+      <div>
+        @if (told().length) { <h2>In today’s analysis</h2> <app-event-list class="told" [events]="told()" /> }
+        <h2>{{ told().length ? 'All its stories' : 'Its stories' }}</h2>
+        @if (news().length) { <app-story-list [items]="news()" [keep]="!feed.limited()" /> }
+        @else { <p class="lede">{{ p()?.holding?.kind === 'fund' ? 'Funds have no news of their own. The Today page covers what moves them.' : feed.loaded() ? (feed.limited() ? 'None among the newest stories. Sign in for the full feed.' : 'No stories in the last few days.') : 'Loading news…' }}</p> }
+      </div>
+      <div class="side">
+        <h2>What could move it</h2>
+        @if (dates().length) { <app-date-list [events]="dates()" [full]="true" [linked]="false" /> }
+        @else { <p class="soft">{{ p()?.holding?.kind === 'fund' ? 'A fund has no results day. It moves with the companies in it and with interest rates.' : 'No date is known for this company yet.' }}</p> }
+        @if (rating(); as r) {
+          <h3>{{ r.buy }} of {{ r.total }} analysts say buy</h3>
+          <div class="rate" role="img" [attr.aria-label]="r.buy + ' buy, ' + r.hold + ' hold, ' + r.sell + ' sell'"><i class="b" [style.flex]="r.buy"></i><i class="h" [style.flex]="r.hold"></i><i class="s" [style.flex]="r.sell"></i></div>
+          <p class="small soft">{{ r.hold }} say hold and {{ r.sell }} say sell. Analysts lean towards buy in general, so watch for changes rather than the level.</p>
+        }
+        @if (past().length) {
+          <h3>Beat forecasts in {{ beats() }} of its last {{ past().length }} results</h3>
+          <ul class="past">@for (h of past(); track h.period) { <li class="num"><span>{{ h.when }}</span><span class="soft">{{ h.actual }} against {{ h.estimate }}</span><strong [class.rise]="h.up" [class.fall]="!h.up">{{ h.up ? 'Beat' : 'Missed' }}</strong></li> }</ul>
+        }
+        @if (p(); as p) {
+          <details>
+            <summary>Your holding</summary>
+            <dl>
+              <div><dt>Worth now</dt><dd class="num">{{ exact(p.value) }}</dd></div>
+              <div><dt>Since you bought</dt><dd class="num">{{ change(p.gain) }}, {{ percent(p.gainPct) }}</dd></div>
+              <div><dt>Share of your money</dt><dd class="num">{{ share(p.weight) }}</dd></div>
+              <div><dt>Usual swing in a month</dt><dd class="num">within {{ share(month()) }}</dd></div>
+              @if (rise() > 0) { <div><dt>Rise needed to get back to what you paid</dt><dd class="num">{{ share(rise()) }}</dd></div> }
+              <div><dt>If the market falls 10%</dt><dd class="num">about {{ percent(p.beta * -0.1) }}</dd></div>
+              @if (place() !== null) { <div><dt>Between its lowest and highest price in a year</dt><dd><span class="year"><i [style.left.%]="place()"></i></span></dd></div> }
+              @if (insideOf().length) { <div><dt>Also inside your funds</dt><dd>{{ insideOf().join(', ') }}</dd></div> }
+            </dl>
+            <p class="small soft">Price from {{ stamp(p.priceAt) }}. {{ p.volMeasured ? 'The swing is measured from recent prices.' : 'The swing is a rough estimate.' }}</p>
+            <label class="field"><span>Why I own it, and what would change my mind</span>
+              <textarea maxlength="2000" autocomplete="off" [value]="p.holding.note" (change)="note($any($event.target).value)"></textarea></label>
+            <h3>Price alerts</h3>
+            <form (submit)="alert($event)">
+              <label class="sr" for="dir">Direction</label><select id="dir" name="dir" class="box"><option value="below">Below</option><option value="above">Above</option></select>
+              <label class="sr" for="at">Price of one share in pounds</label><input id="at" name="at" class="box" type="number" inputmode="decimal" step="any" min="0" placeholder="£…" autocomplete="off" />
+              <button class="btn">Set</button>
+            </form>
+            <p class="small soft">You see an alert on the Today page when you open the site. It can’t notify you while it is closed.</p>
+            <ul class="set">@for (a of alerts(); track a.id) { <li><span class="num">{{ a.direction === 'above' ? 'Above' : 'Below' }} {{ exact(a.price_gbp) }}</span><button type="button" class="btn plain" (click)="drop(a.id)">Remove</button></li> }</ul>
+          </details>
+        }
+      </div>
+    </section>
   `,
   styles: `
-    .hero { background: var(--deep); color: var(--on-deep); padding-block: 18px 30px; }
-    .hero a { color: var(--on-deep-soft); }
+    .hero { background: var(--deep); color: var(--on-deep); padding-block: clamp(20px, 4vw, 44px) 24px; }
     .hero :focus-visible { outline-color: var(--pin); }
-    .back { margin-bottom: 8px; font-size: 16px; }
-    .back a { display: inline-flex; align-items: center; min-height: 44px; }
-    h1 { max-width: 22ch; }
-    .say { color: var(--on-deep-soft); margin: 12px 0 16px; max-width: 70ch; }
-    .key { font-size: 15px; color: var(--on-deep-soft); margin-top: 14px; max-width: 78ch; }
+    .say { color: var(--on-deep-soft); margin-top: 10px; max-width: 70ch; }
+    .go { margin-top: 16px; }
+    .btn.line { color: var(--on-deep); border-color: #ffffff59; }
+    .btn.line:hover { background: #ffffff1a; border-color: #fff; }
+    .told { margin-bottom: 36px; }
+    details { margin-top: 30px; border-top: 1px solid var(--line); }
+    summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 19px; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ''; width: 9px; height: 9px; margin-right: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+    details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    details .field { margin-top: 18px; }
     .cols { display: grid; gap: 40px 64px; }
     .cols h2 { margin-bottom: 14px; }
     .side h3 { margin: 26px 0 8px; font-size: 19px; }
@@ -97,7 +97,7 @@ import { StoryList } from '../ui/story-list';
     .past li, .set li { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
     .set { margin-top: 10px; } .set li { grid-template-columns: 1fr auto; padding: 2px 0; }
     form { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; margin-bottom: 8px; }
-    @media (min-width: 900px) { .cols { grid-template-columns: 7fr 5fr; } }
+    @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
   `,
 })
 export class Stock {
@@ -111,12 +111,10 @@ export class Stock {
   protected readonly change = gbpChange;
   protected readonly share = pct;
   protected readonly percent = pctChange;
-  protected readonly shares = qty;
   protected readonly stamp = stampText;
 
   protected readonly p = computed(() => this.store.position(this.symbol()));
   protected readonly month = computed(() => usualMove(this.p()?.vol ?? 0, 30));
-  protected readonly range = computed(() => rangeOf(this.p()?.value ?? 0, this.p()?.vol ?? 0, 91));
   protected readonly rise = computed(() => riseToBreakEven(this.p()?.value ?? 0, this.p()?.holding.cost_gbp ?? 0));
   protected readonly dates = computed(() => this.store.events().filter((e) => e.symbol === this.symbol() || (this.p()?.holding.kind === 'fund' && e.kind === 'rates')).slice(0, 6));
   protected readonly place = computed(() => { const p = this.p(); return p?.high && p.low && p.high > p.low ? Math.max(2, Math.min(98, ((p.price - p.low) / (p.high - p.low)) * 100)) : null; });
@@ -135,9 +133,25 @@ export class Stock {
     return total ? { buy, hold: r.hold, sell, total } : null;
   });
   protected readonly past = computed(() => (this.more()?.history ?? []).filter((h) => h.actual !== null && h.estimate !== null).map((h) => ({ ...h, up: h.actual! >= h.estimate!, when: quarterText(h.period) })));
+  protected readonly name = computed(() => {
+    const s = this.symbol(), known = (l: { symbol: string; name: string }[]) => l.find((x) => x.symbol === s)?.name;
+    return this.p()?.holding.name || known(this.store.watchlist()) || known(this.feed.analysis()?.body.look_out ?? []) || this.feed.items().find((n) => n.names[s])?.names[s] || this.told()[0]?.effects.find((x) => x.symbol === s)?.name || s;
+  });
+  protected readonly told = computed(() => (this.feed.analysis()?.body.events ?? []).filter((e) => e.effects.some((x) => x.symbol === this.symbol())));
+  protected readonly mood = computed(() => {
+    const list = this.news().filter((n) => Date.now() - Date.parse(n.published_at) < 3 * 86_400_000), up = list.filter((n) => n.tone === 'Positive').length, down = list.filter((n) => n.tone === 'Negative').length;
+    return list.length ? `${list.length} ${list.length === 1 ? 'story' : 'stories'} in 3 days, ${up} positive and ${down} negative.` : '';
+  });
   protected readonly beats = computed(() => this.past().filter((h) => h.up).length);
-  protected readonly news = computed(() => this.feed.items().filter((n) => n.symbols.includes(this.symbol()) && n.kind !== 'Opinion').slice(0, 12));
+  protected readonly news = computed(() => this.feed.items().filter((n) => n.symbols.includes(this.symbol()) && n.kind !== 'Opinion').slice(0, 60));
+  protected readonly day = (iso: string) => dayText(iso).replace(/^\w+,? /, '');
 
+  protected async follow(): Promise<void> {
+    const symbol = this.symbol();
+    this.saved.set('');
+    try { await (this.store.followed().has(symbol) ? this.store.unwatch(symbol) : this.store.watch({ symbol, name: this.name() === symbol ? '' : this.name() })); }
+    catch { this.saved.set('That wasn’t saved. Try again.'); }
+  }
   protected async note(text: string): Promise<void> {
     const p = this.p();
     if (!p) return;

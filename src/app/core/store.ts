@@ -3,7 +3,7 @@ import { Api, HoldingInput } from './api';
 import { DEMO_HOLDINGS } from './demo';
 import { Feed } from './feed';
 import { daysUntil } from './format';
-import { Alert, Holding, LiveRow, MarketEvent, Member, Overview, Position, Scan, Watch } from './models';
+import { Alert, Holding, LiveRow, MarketEvent, Member, Overview, Position, Watch } from './models';
 import { estimateOf, INSIDE, portfolioVol } from './outlook';
 
 export type Mode = 'visitor' | 'demo' | 'member';
@@ -23,9 +23,11 @@ export class Store {
   readonly holdings = signal<Holding[]>([]);
   readonly watchlist = signal<Watch[]>([]);
   readonly alerts = signal<Alert[]>([]);
-  readonly scans = signal<Scan[]>([]);
   readonly market = signal<Overview | null>(null);
   private readonly dates = signal<MarketEvent[]>([]);
+
+  /** Every share whose news counts as this person's own */
+  readonly followed = computed(() => new Set([...this.holdings(), ...this.watchlist()].map((x) => x.symbol)));
 
   private readonly rows = computed(() => new Map((this.market()?.rows ?? []).map((r) => [r.symbol, r] as [string, LiveRow])));
 
@@ -105,11 +107,12 @@ export class Store {
   /** Once per visit: is somebody signed in? */
   start(): Promise<void> {
     return (this.started ??= (async () => {
-      if (!this.api.hasSession()) return;
+      if (!this.api.hasSession()) { void this.feed.openFront(); return; }
       try {
         const member = await this.api.member();
         if (member) { this.member.set(member); this.mode.set('member'); await this.load(); }
-      } catch { this.problem.set('Your account couldn’t be loaded. Check your connection and reload the page.'); }
+        else void this.feed.openFront();
+      } catch { this.problem.set('Your account couldn’t be loaded. Check your connection and reload the page.'); void this.feed.openFront(); }
     })());
   }
   private async file<T>(name: string): Promise<T[]> {
@@ -117,9 +120,7 @@ export class Store {
   }
   async demo(): Promise<void> {
     if (this.mode() === 'demo') return;
-    const [events, scans] = await Promise.all([this.file<MarketEvent>('events.json'), this.file<Scan>('scans.json'), this.feed.sample()]);
-    this.dates.set(events);
-    this.scans.set(scans);
+    this.dates.set(await this.file<MarketEvent>('events.json'));
     this.holdings.set(DEMO_HOLDINGS);
     this.watchlist.set([{ symbol: 'MSFT', name: 'Microsoft' }]);
     this.alerts.set([]);
@@ -130,17 +131,16 @@ export class Store {
     this.problem.set('');
     void this.feed.open();
     try {
-      const [general, own, scans, sample, holdings, watchlist, alerts] = await Promise.all([
-        this.file<MarketEvent>('events.json'), this.api.events(), this.api.scans(), this.file<Scan>('scans.json'), this.api.holdings(), this.api.watchlist(), this.api.alerts(),
+      const [general, own, holdings, watchlist, alerts] = await Promise.all([
+        this.file<MarketEvent>('events.json'), this.api.events(), this.api.holdings(), this.api.watchlist(), this.api.alerts(),
       ]);
       const ids = new Set(own.map((e) => e.id));
       this.dates.set([...own, ...general.filter((e) => !ids.has(e.id))]);
-      this.scans.set(scans.length ? scans : sample);
       this.holdings.set(holdings);
       this.watchlist.set(watchlist);
       this.alerts.set(alerts);
       void this.refresh();
-    } catch { this.problem.set('Your portfolio couldn’t be loaded. Check your connection and try again.'); }
+    } catch { this.problem.set('Your shares couldn’t be loaded. Check your connection and try again.'); }
     finally { this.loading.set(false); }
   }
   /** Prices come after the page: it works with the last known ones until then */
@@ -204,7 +204,7 @@ export class Store {
   }
   async signOut(): Promise<void> {
     if (this.mode() === 'member') await this.api.signOut();
-    for (const s of [this.holdings, this.watchlist, this.alerts, this.scans]) (s as { set(v: never[]): void }).set([]);
+    for (const s of [this.holdings, this.watchlist, this.alerts]) (s as { set(v: never[]): void }).set([]);
     this.feed.close();
     this.market.set(null);
     this.member.set(null);

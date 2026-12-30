@@ -69,7 +69,7 @@ export class StoryList {
   readonly keep = input(true);
 
   protected readonly groups = computed(() => {
-    const held = new Set(this.store.holdings().map((h) => h.symbol)), kept = this.feed.savedIds();
+    const held = this.store.followed(), kept = this.feed.savedIds();
     const out: { day: string; name: string; first: boolean; list: (NewsItem & { mine: string[]; others: string[]; age: string; fresh: boolean; kept: boolean })[] }[] = [];
     for (const n of this.items()) {
       const day = this.days() ? isoDay(new Date(n.published_at)) : '';
