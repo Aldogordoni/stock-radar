@@ -61,7 +61,7 @@ import { talkedAbout } from '../core/talked';
     .list .btn { grid-column: 1 / -1; min-height: 40px; justify-self: start; margin-left: -10px; }
     .talk { margin-top: 14px; }
     .talk li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); }
-    .talk h3 .soft { font-weight: 500; } .talk a { color: var(--ink); text-decoration-color: var(--line); } .talk h3 a { text-decoration: none; }
+    .talk h3 .soft { font-weight: 500; margin-left: 6px; white-space: nowrap; } .talk a { color: var(--ink); text-decoration-color: var(--line); } .talk h3 a { text-decoration: none; }
   `,
 })
 export class Shares {

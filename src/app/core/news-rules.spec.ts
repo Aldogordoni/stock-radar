@@ -74,6 +74,7 @@ describe('news rules', () => {
   it('finds companies by name, and tells Apple from an apple', () => {
     expect(companiesIn('Google says hacker stole code of two Gemini AI models').tickers).toEqual(['GOOGL']);
     expect(companiesIn('McDonald’s and Coca-Cola test new cups').tickers.sort()).toEqual(['KO', 'MCD']);
+    expect(companiesIn('Modders unlock cores on RTX 4090 cards').tickers).toEqual([]);
     expect(companiesIn('An apple a day, says a meta study').tickers).toEqual([]);
   });
   it('reads a date without a time zone as UTC', () => {

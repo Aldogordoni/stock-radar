@@ -1,6 +1,6 @@
 import { NewsItem } from './models';
 
-const FUNDS = /^(GOOG|FOX|SPY|QQQ|QQQM|DIA|IWM|VOO|VTI|IVV|VUG|VGT|SOXX|SMH|SOX|XL[A-Z]{1,2}|USO|UCO|UNG|DBO|USL|FCG|XOP|GLD|SLV|EWY|DBA|MOO|SOYB|WEAT|CORN|AIQ|DXYZ)$/;
+const FUNDS = /^(GOOG|FOX|SPY|QQQ|QQQM|DIA|IWM|VOO|VTI|IVV|VUG|VGT|SOXX|SMH|SOX|XL[A-Z]{1,2}|USO|UCO|UNG|DBO|USL|FCG|XOP|GLD|SLV|EWY|DBA|MOO|SOYB|WEAT|CORN|AIQ|DXYZ|SP500|SPX|COMP|INDU|DJIA?|NDX|RUT|VIX|US\d+[YM])$/;
 export interface Talked { symbol: string; name: string; count: number; latest: NewsItem }
 
 /** Shares that keep coming up in the news of the last three days, without the ones already followed */
